@@ -2,7 +2,6 @@
 # Author: Daniel Pasut <daniel.pasut@uoit.ca>
 
 import numpy as np
-import seaborn as sns
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 from numpy import linalg as LA
@@ -150,18 +149,18 @@ if __name__ == '__main__':
 
 
     fig = plt.figure()#figsize=(20, 16), dpi=600, facecolor='w', edgecolor='k')
-    ax = fig.gca(projection='3d')
+    ax = fig.add_subplot(projection='3d')
 
     X0 = [0, 0, 2*p*n+1]
     X, Xmag = run(X0)
-    ax.plot(X[:,0],X[:,1],X[:,2], label='test',LineWidth=3)
+    ax.plot(X[:,0],X[:,1],X[:,2], label='test',linewidth=3)
 
     for i in tqdm(range(0, 10)):
         thetaval = i*2*np.pi/10
         X0= [np.cos(thetaval), np.sin(thetaval), 2*p*n+1]
         X, Xmag = run(X0)
 
-        ax.plot(Xmag[Xmag[:,2]>2*p*n,0],Xmag[Xmag[:,2]>2*p*n,1] ,Xmag[Xmag[:,2]>2*p*n,2], label='wire', LineWidth=5)
+        ax.plot(Xmag[Xmag[:,2]>2*p*n,0],Xmag[Xmag[:,2]>2*p*n,1] ,Xmag[Xmag[:,2]>2*p*n,2], label='wire', linewidth=5)
 
     ax.set_xlabel('\n' + 'X axis')#, fontsize=30, linespacing=4)
     ax.set_ylabel('\n' + 'Y axis')#, fontsize=30, linespacing=4)

@@ -70,8 +70,8 @@ def plot_solenoid():
     wire = np.array([R*np.cos(theta), R*np.sin(theta), p*theta/np.pi])
 
     fig = plt.figure(figsize=(20, 16), dpi=600, facecolor='w', edgecolor='k')
-    ax = fig.gca(projection='3d')
-    ax.plot(wire[0], wire[1], wire[2], label='wire', LineWidth=7)
+    ax = fig.add_subplot(projection='3d')
+    ax.plot(wire[0], wire[1], wire[2], label='wire', linewidth=7)
 
     ax.set_xlabel('\n' + 'X axis', fontsize=30, linespacing=4)
     ax.set_ylabel('\n' + 'Y axis', fontsize=30, linespacing=4)
